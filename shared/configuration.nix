@@ -190,7 +190,7 @@ in {
     zsh.enable = true;
   };
 
-  nix.settings.experimental-features = "nix-command flakes";
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   ## Safety mechanism: refuse to build unless everything is
   ## tracked by git

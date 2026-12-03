@@ -14,9 +14,7 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   # Enabling UKI. systemd >= 257 forces using UKI for TPM2 unseal.
-  boot.bootspec.enable = true;
   boot.loader.systemd-boot.configurationLimit = 10;
-  boot.initrd.systemd.enable = true;
 
   boot.initrd.availableKernelModules = [
     "nvme" "xhci_pci" "thunderbolt" "usb_storage" "sd_mod"
