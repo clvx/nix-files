@@ -16,6 +16,9 @@
       inputs.darwin.follows = "";
     };
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+    omp = {
+      url = "github:can1357/oh-my-pi";
+    };
   };
 
   outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, agenix, ... }@inputs:
