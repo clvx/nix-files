@@ -60,13 +60,15 @@
     pkgs.gopls
     pkgs.pyright
     pkgs.ruff
-    pkgs.lua-language-server
     pkgs.nil
     pkgs.nixd
     pkgs.vscode-langservers-extracted
     pkgs.rust-analyzer
     pkgs.typescript-language-server
-
+    pkgs.terraform-ls
+    pkgs.lua-language-server
+    pkgs.bash-language-server
+    pkgs.yaml-language-server
     
     #other packages
     pkgs.kind

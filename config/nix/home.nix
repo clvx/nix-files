@@ -10,7 +10,7 @@
     ./git.nix
     ./wezterm.nix
     ./vscode.nix
-    ./omp.nix
+    ./omp
   ];
 
 }
