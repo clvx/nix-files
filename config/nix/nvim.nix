@@ -3,7 +3,7 @@
   programs.neovim = {
     enable = true;
     vimAlias = true;
-    package = pkgs-unstable.neovim-unwrapped;
+    #package = pkgs-unstable.neovim-unwrapped;
     extraConfig = ''
       luafile $HOME/nix-files/config/nvim/settings/basics.lua
       luafile $HOME/nix-files/config/nvim/settings/whichkey.lua
