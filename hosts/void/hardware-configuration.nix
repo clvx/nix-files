@@ -12,9 +12,7 @@
   boot.loader.efi.efiSysMountPoint = "/boot/efi";
 
   # Enabling UKI. systemd >= 257 forces using UKI for TPM2 unseal.
-  boot.bootspec.enable = true;
   boot.loader.systemd-boot.configurationLimit = 10;
-  boot.initrd.systemd.enable = true;
 
   #latest kernel
   boot.kernelPackages = pkgs.linuxPackages_latest;

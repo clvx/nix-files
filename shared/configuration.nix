@@ -71,6 +71,7 @@ in {
       "libvirtd"
       "docker"
       "incus-admin"
+      "uinput"
     ];
     shell = pkgs.zsh;
     packages = with pkgs; [

@@ -70,60 +70,60 @@
     };
 
 
-    #https://github.com/NixOS/nixpkgs/issues/111175
-    nextcloud = {
-      enable = false;
-      hostName = "nc.bitclvx.com";
+    ##https://github.com/NixOS/nixpkgs/issues/111175
+    #nextcloud = {
+    #  enable = false;
+    #  hostName = "nc.bitclvx.com";
 
-       # Need to manually increment with every major upgrade.
-      package = pkgs.nextcloud31;
+    #   # Need to manually increment with every major upgrade.
+    #  package = pkgs.nextcloud31;
 
-      # btrfs mount point
-      datadir = "/srv/data/nextcloud";
+    #  # btrfs mount point
+    #  datadir = "/srv/data/nextcloud";
 
-      # Let NixOS install and configure the database automatically.
-      database.createLocally = true;
+    #  # Let NixOS install and configure the database automatically.
+    #  database.createLocally = true;
 
-      # Let NixOS install and configure Redis caching automatically.
-      configureRedis = true;
+    #  # Let NixOS install and configure Redis caching automatically.
+    #  configureRedis = true;
 
-      # Increase the maximum file upload size to avoid problems uploading videos.
-      maxUploadSize = "16G";
-      https = true;
+    #  # Increase the maximum file upload size to avoid problems uploading videos.
+    #  maxUploadSize = "16G";
+    #  https = true;
 
-      autoUpdateApps.enable = true;
-      extraAppsEnable = true;
-      extraApps = with config.services.nextcloud.package.packages.apps; {
-        # List of apps we want to install and are already packaged in
-        # https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-        inherit calendar contacts;
-      };
+    #  autoUpdateApps.enable = true;
+    #  extraAppsEnable = true;
+    #  extraApps = with config.services.nextcloud.package.packages.apps; {
+    #    # List of apps we want to install and are already packaged in
+    #    # https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/nextcloud/packages/nextcloud-apps.json
+    #    inherit calendar contacts;
+    #  };
 
-      settings.enabledPreviewProviders = [
-        "OC\\Preview\\BMP"
-        "OC\\Preview\\GIF"
-        "OC\\Preview\\JPEG"
-        "OC\\Preview\\Krita"
-        "OC\\Preview\\MarkDown"
-        "OC\\Preview\\MP3"
-        "OC\\Preview\\OpenDocument"
-        "OC\\Preview\\PNG"
-        "OC\\Preview\\TXT"
-        "OC\\Preview\\XBitmap"
-        "OC\\Preview\\HEIC"
-      ];
+    #  settings.enabledPreviewProviders = [
+    #    "OC\\Preview\\BMP"
+    #    "OC\\Preview\\GIF"
+    #    "OC\\Preview\\JPEG"
+    #    "OC\\Preview\\Krita"
+    #    "OC\\Preview\\MarkDown"
+    #    "OC\\Preview\\MP3"
+    #    "OC\\Preview\\OpenDocument"
+    #    "OC\\Preview\\PNG"
+    #    "OC\\Preview\\TXT"
+    #    "OC\\Preview\\XBitmap"
+    #    "OC\\Preview\\HEIC"
+    #  ];
 
-      #TODO: this needs to be updated
-      config = {
-        dbtype = "pgsql";
-        adminuser = "admin";
-        adminpassFile = config.age.secrets.nextcloud-admin-pass.path;
-      };
-      settings = {
-        overwriteprotocol = "https";
-        default_phone_region = "MT";
-        default_timezone = "US/Mountain";
-      };
-    };
+    #  #TODO: this needs to be updated
+    #  config = {
+    #    dbtype = "pgsql";
+    #    adminuser = "admin";
+    #    adminpassFile = config.age.secrets.nextcloud-admin-pass.path;
+    #  };
+    #  settings = {
+    #    overwriteprotocol = "https";
+    #    default_phone_region = "MT";
+    #    default_timezone = "US/Mountain";
+    #  };
+    #};
   };
 }
